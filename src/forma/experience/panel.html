@@ -1,0 +1,175 @@
+<section id="live" class="screen" hidden aria-label="在线体验 {{model}}">
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="micShape" viewBox="0 0 24 24">
+        <rect x="8.5" y="2" width="7" height="13" rx="3.5" />
+        <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
+      </symbol>
+      <symbol id="sendShape" viewBox="0 0 24 24">
+        <path d="m21 3-6.8 18-3.6-7.6L3 9.8 21 3zm0 0L10.6 13.4" />
+      </symbol>
+      <symbol id="stopShape" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <path
+          d="M7 6C4 7 1.5 9 1.5 12c0 3.5 4.5 6 10.5 6s10.5-2.5 10.5-6c0-2.7-2.5-4.6-5-5.5M12 15l-3 3 3 3"
+        />
+        <path d="M12 4v7" />
+      </symbol>
+      <symbol id="bust" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4.4" />
+        <path d="M4 21a8 7 0 0 1 16 0" />
+      </symbol>
+      <symbol id="human" viewBox="0 0 24 24">
+        <circle cx="12" cy="4" r="2" />
+        <path d="M4 9c5 1.6 11 1.6 16 0m-8 1v4m-4 8 4-8 4 8" />
+      </symbol>
+      <symbol id="gest" viewBox="0 0 24 24">
+        <path
+          d="M6 13 4 8a1.5 1.5 0 0 1 2.8-1l2.4 5M7 7l-.9-2.3a1.5 1.5 0 0 1 2.8-1.1L12 11m-1.8-4.4-.5-1.5a1.45 1.45 0 0 1 2.7-1.1l3 7.7 1-2a1.6 1.6 0 0 1 3 1.1l-1.3 6.6c-1 4.6-8.6 6.4-11.4 1.4L3 13a1.5 1.5 0 0 1 2.5-1.6l2.4 3.3M17 2l2 3m1-4 2 4"
+        />
+      </symbol>
+      <symbol id="orb" viewBox="0 0 24 24">
+        <circle cx="12" cy="10" r="7.6" />
+        <path d="M8 10a4 4 0 0 1 4-4M5 21h14" />
+      </symbol>
+      <symbol id="message" viewBox="0 0 24 24">
+        <path d="M21 11a9 8.4 0 0 1-12 8l-6 2 1.4-5a9 8.5 0 1 1 16.6-5Z" />
+        <path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.5" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" stroke-width="2" />
+      </symbol>
+      <symbol id="audioBars" viewBox="0 0 24 24">
+        <path stroke-width="2" d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4" />
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7" />
+      </symbol>
+    </defs>
+  </svg>
+  <div id="theatre">
+    <div class="studioLight"></div>
+    <div id="orbitFloor" aria-hidden="true"><i></i><b></b></div>
+    <div
+      id="visual"
+      tabindex="0"
+      role="group"
+      aria-label="虚拟机器人，拖动或按左右键旋转，双击恢复默认视角"
+    ></div>
+    <div class="liveLegend">
+      <strong>{{model}}</strong><span><i></i><span id="motionState">准备就绪</span></span>
+    </div>
+    <div id="viewTools">
+      <div class="lens">
+        <button id="portraitMode" aria-pressed="true" aria-label="近景">
+          <svg><use href="#bust" /></svg><span>近景</span></button
+        ><button id="bodyMode" aria-pressed="false" aria-label="全身">
+          <svg><use href="#human" /></svg><span>全身</span>
+        </button>
+      </div>
+      <button id="resetPose" title="恢复站姿和视角" aria-label="恢复站姿和视角">
+        <svg><use href="#again" /></svg>
+      </button>
+    </div>
+    <div id="liveDock">
+      <button class="pill" id="present">
+        <svg><use href="#play" /></svg><span>发布演示</span>
+      </button>
+      <span class="dragHint"
+        ><svg><use href="#orbit" /></svg>拖动旋转</span
+      >
+    </div>
+    <div id="stageInfo" hidden>
+      <img alt="" />
+      <p></p>
+      <button id="hideInfo" aria-label="关闭特写">
+        <svg><use href="#close" /></svg>
+      </button>
+    </div>
+    <span id="engineStatus" role="status"></span>
+  </div>
+  <div class="talkCard">
+    <div class="talkHead">
+      <h2>
+        <svg><use href="#audioBars" /></svg>实时对话
+      </h2>
+      <div class="talkTools">
+        <button id="speakMode" aria-pressed="false" aria-label="开启语音回复">
+          <svg><use href="#mute" /></svg><span>语音回复</span></button
+        ><button id="clearChat" title="重置对话和机体" aria-label="重置对话和机体">
+          <svg><use href="#trash" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="welcome">
+      <div class="hello">
+        <h1>你好，我是 <b>{{model}}</b><i>。</i></h1>
+        <p>和我聊聊吧。问到我的本领，我会边讲边演示。</p>
+      </div>
+      <div id="suggest"></div>
+    </div>
+    <div
+      id="transcript"
+      hidden
+      role="log"
+      aria-label="与 {{model}} 的对话"
+      aria-live="polite"
+      aria-relevant="additions"
+    ></div>
+    <div id="composer">
+      <div class="subtools">
+        <button id="library" aria-expanded="false">
+          <svg><use href="#list" /></svg>指令示例
+        </button>
+        <button id="talkNow">
+          <svg><use href="#audioBars" /></svg><span>开始语音对话</span>
+        </button>
+        <button id="stopAction" hidden>
+          <svg><use href="#stopShape" /></svg>停止
+        </button>
+        <div id="nextHints"></div>
+      </div>
+      <div id="feedback" role="status" hidden></div>
+      <form id="commandForm" autocomplete="off">
+        <button type="button" id="listen" aria-label="语音输入" title="语音输入">
+          <svg><use href="#micShape" /></svg>
+        </button>
+        <input
+          id="command"
+          type="text"
+          maxlength="180"
+          placeholder="输入问题，或点击麦克风…"
+          aria-label="给 {{model}} 的指令"
+          enterkeyhint="send"
+        />
+        <button id="send" aria-label="发送" type="submit">
+          <svg><use href="#sendShape" /></svg>
+        </button>
+      </form>
+      <div class="privacy">
+        <button id="privacyNote" title="了解语音与对话数据">
+          <i></i><span id="chatMode">预设讲解</span><span>·</span>浏览器识别语音<svg viewBox="0 0 18 18">
+            <circle cx="9" cy="9" r="7" />
+            <path d="M9 8v5M9 5v1" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="tray" hidden>
+      <div class="trayHead">
+        <b>指令示例</b
+        ><button id="hideTray" aria-label="关闭指令示例">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="trayContent"></div>
+    </div>
+    <div id="liveConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+      <b id="confirmTitle"></b>
+      <p></p>
+      <div><button id="backConfirm">取消</button><button class="pill" id="okConfirm">继续</button></div>
+    </div>
+  </div>
+</section>

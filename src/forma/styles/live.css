@@ -1,0 +1,1428 @@
+/* Live stage */
+@media (min-width: 971px) {
+  #nav {
+    gap: clamp(26px, 2.72vw, 62px);
+  }
+}
+@media (min-width: 811px) and (max-width: 970px) {
+  #nav {
+    gap: 19px;
+  }
+  #nav button {
+    letter-spacing: 0.015em;
+  }
+}
+#live {
+  isolation: isolate;
+  --unit: clamp(13px, 1vw, 19px);
+  --wide: clamp(410px, 35.3vw, 730px);
+  --card-pad: clamp(24px, 2.4vw, 52px);
+  font-size: var(--unit);
+  background:
+    radial-gradient(ellipse at 32% 53%, #fafbfc 0%, #e2e3e7 37%, transparent 68%),
+    linear-gradient(139deg, #d4d6db, #ebecee 65%, #e2e3e6);
+}
+#live button {
+  font-size: inherit;
+  font-weight: 500;
+}
+#live svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+#theatre {
+  position: absolute;
+  inset: 0 calc(var(--wide) + var(--margin) + 1.8vw) 0 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+#theatre button,
+#visual {
+  pointer-events: auto;
+}
+.studioLight {
+  position: absolute;
+  z-index: -2;
+  inset: 0 -75% 0 0;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg, #babdc5a6, transparent 29%),
+    linear-gradient(180deg, #fdfdfe85, transparent 35%);
+}
+#orbitFloor {
+  width: 55%;
+  height: 12%;
+  bottom: 6%;
+  left: 24%;
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.79);
+  transition: 0.5s var(--curve);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #fff9,
+    0 0 0 8px #ffffff15;
+  background: radial-gradient(ellipse at center, #41434d55 0, transparent 60%);
+}
+#theatre.fullview #orbitFloor {
+  opacity: 1;
+  transform: none;
+}
+#orbitFloor i,
+#orbitFloor b {
+  position: absolute;
+  bottom: 27%;
+  width: 32%;
+  height: 48%;
+  background: radial-gradient(ellipse, #17182266, transparent 63%);
+  left: 25%;
+}
+#orbitFloor b {
+  left: 43%;
+}
+#visual {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+  overflow: hidden;
+  user-select: none;
+}
+#visual:active {
+  cursor: grabbing;
+}
+#visual canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#visual > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 16%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 12% 90%, transparent),
+    linear-gradient(0deg, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.liveLegend,
+#liveDock,
+#viewTools {
+  position: absolute;
+  left: var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+}
+.liveLegend {
+  top: calc(var(--bar) + 4dvh);
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.55em;
+}
+.liveLegend strong {
+  font:
+    595 clamp(30px, 3vw, 60px) / 1 Inter,
+    sans-serif;
+  letter-spacing: -0.057em;
+}
+.liveLegend > span {
+  display: flex;
+  align-items: center;
+  gap: 0.54em;
+  color: #42454d;
+  font-size: 0.92em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.liveLegend i {
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.2em #ff741516;
+}
+#theatre.performing .liveLegend i {
+  animation: pulse 1s ease infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 0.43em #ff74152b;
+  }
+}
+#viewTools {
+  top: 50%;
+  transform: translateY(-50%);
+  gap: 10px;
+  flex-direction: column;
+}
+.lens,
+#resetPose {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px;
+  background: #ffffff8c;
+  border: 1px solid #fffd;
+  backdrop-filter: blur(20px);
+  border-radius: 40px;
+  box-shadow: 0 4px 16px #15172008;
+}
+#live .lens button,
+#live #resetPose {
+  width: clamp(44px, 3.48vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.81em;
+  flex-direction: column;
+  gap: 2px;
+}
+#live .lens button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+#live .lens button:not([aria-pressed='true']):hover,
+#resetPose:hover {
+  background: white;
+}
+#live #resetPose {
+  width: clamp(48px, 3.75vw, 67px);
+  font-size: 1em;
+}
+#liveDock {
+  bottom: max(5.6dvh, 20px);
+  gap: 1.65em;
+}
+#live #present {
+  height: clamp(47px, 3.6vw, 68px);
+  gap: 0.63em;
+  padding: 0 1.5em 0 1.23em;
+  font-weight: 550;
+  box-shadow: 0 6px 18px #14192114;
+}
+#live #present:hover {
+  background: #38393c;
+}
+#live #present svg {
+  width: 1.2em;
+}
+.dragHint {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  font-size: 0.94em;
+  color: #393b40;
+  font-weight: 500;
+}
+#stageInfo {
+  position: absolute;
+  right: 2%;
+  bottom: 6%;
+  width: clamp(192px, 33%, 330px);
+  background: #f5f5f7;
+  box-shadow: 0 10px 40px #11182924;
+  overflow: hidden;
+  border-radius: 17px;
+  animation: reveal 0.32s var(--curve);
+  border: 1px solid #fff9;
+}
+#stageInfo img {
+  width: 100%;
+  height: auto;
+  max-height: 24dvh;
+  object-fit: cover;
+}
+#stageInfo p {
+  padding: 1em 1.2em;
+  font-size: 0.94em;
+  font-weight: 500;
+  white-space: pre-line;
+}
+#stageInfo button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 40px;
+  height: 40px;
+  background: #fffd;
+  border-radius: 50%;
+}
+#engineStatus {
+  position: absolute;
+  top: calc(var(--bar) + 1em);
+  right: 5%;
+  font-size: 12px;
+}
+.talkCard {
+  position: absolute;
+  right: var(--margin);
+  top: calc(var(--bar) + 2.4dvh);
+  bottom: 5.6dvh;
+  width: var(--wide);
+  border-radius: clamp(22px, 1.92vw, 35px);
+  border: 1px solid #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 var(--card-pad);
+  background: linear-gradient(165deg, #fffffff2, #ffffffce);
+  box-shadow:
+    0 20px 65px #1822360d,
+    inset 0 0 0 1px #ffffff30;
+  z-index: 2;
+  animation: reveal 0.42s var(--curve);
+}
+.talkHead,
+.talkHead h2,
+.talkTools,
+.subtools,
+.talkCard button,
+.trayHead,
+#commandForm {
+  display: flex;
+  align-items: center;
+}
+.talkHead,
+.trayHead {
+  justify-content: space-between;
+  border-bottom: 1px solid #1c202716;
+  min-height: clamp(62px, 9dvh, 106px);
+  flex: none;
+}
+.talkHead h2 {
+  font-size: 1.12em;
+  font-weight: 620;
+  gap: 0.6em;
+  letter-spacing: 0.025em;
+}
+#live .talkHead h2 svg {
+  color: var(--orange);
+  width: 1.5em;
+}
+.talkTools {
+  gap: 0.9em;
+}
+#live .talkTools button {
+  gap: 0.48em;
+  font-size: 0.92em;
+  color: #4d5056;
+  min-height: 44px;
+}
+#live #speakMode[aria-pressed='true'] {
+  color: #c74906;
+}
+#live #clearChat {
+  width: 44px;
+  margin-right: -12px;
+  position: relative;
+}
+#clearChat:before {
+  content: '';
+  width: 1px;
+  height: 1.15em;
+  background: #1e202426;
+  position: absolute;
+  left: 0;
+}
+#live .talkTools button:hover,
+#live .subtools button:hover {
+  color: #cc4a04;
+}
+#welcome,
+#transcript {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #171b251e transparent;
+}
+#welcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 4.7dvh, 65px);
+  padding: 12px 0;
+}
+.hello h1 {
+  font-weight: 570;
+  letter-spacing: -0.055em;
+  font-size: clamp(30px, min(2.65vw, 5dvh), 59px);
+  line-height: 1.3;
+  margin-left: -0.04em;
+  white-space: nowrap;
+}
+.hello h1 b {
+  font-weight: 580;
+  letter-spacing: -0.058em;
+}
+.hello h1 i {
+  display: inline-block;
+  background: var(--orange);
+  width: 0.17em;
+  height: 0.17em;
+  overflow: hidden;
+  border-radius: 50%;
+  margin-left: 0.08em;
+  color: transparent;
+}
+.hello p {
+  color: #62656c;
+  line-height: 1.75;
+  max-width: 25em;
+  margin-top: 1em;
+  font-size: 1.055em;
+  letter-spacing: 0.01em;
+}
+#suggest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 1vw, 20px);
+}
+#live #suggest button {
+  align-items: start;
+  justify-content: space-between;
+  gap: 7px;
+  position: relative;
+  flex-direction: column;
+  line-height: 1.3;
+  min-height: clamp(75px, 11.1dvh, 145px);
+  padding: clamp(12px, 1.8dvh, 22px) 1.2em;
+  background: #e9ebef94;
+  border: 1px solid #21253306;
+  border-radius: 15px;
+  font-size: 1.02em;
+  text-align: left;
+}
+#live #suggest button svg:first-child {
+  width: 1.6em;
+  height: 1.6em;
+  stroke-width: 1.55;
+}
+#live #suggest button svg:nth-child(2) {
+  position: absolute;
+  right: 1em;
+  top: 1em;
+  width: 1.22em;
+  height: 1.22em;
+  color: #858890;
+  transition: transform 0.25s;
+}
+#live #suggest button:hover {
+  transform: translateY(-2px);
+  background: #e6e7ec;
+}
+#live #suggest button:hover svg:nth-child(2) {
+  transform: translate(2px, -2px);
+  color: var(--orange);
+}
+#composer {
+  flex: none;
+}
+.subtools {
+  gap: 0.7em;
+  min-height: 48px;
+  margin: 0 0 0.3em;
+}
+.subtools button {
+  gap: 0.4em;
+  color: #555961;
+  height: 44px;
+  flex: none;
+}
+#live .subtools button {
+  font-size: 0.91em;
+}
+#live #stopAction {
+  color: #bf4000;
+  margin-left: auto;
+}
+#live #stopAction:not([hidden]) ~ #nextHints {
+  display: none;
+}
+#nextHints {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#nextHints button {
+  padding: 0 0.9em;
+  position: relative;
+}
+#nextHints button:before {
+  content: '';
+  position: absolute;
+  inset: 5px 0;
+  border: 1px solid #20212726;
+  border-radius: 36px;
+}
+#commandForm {
+  border-radius: 3em;
+  padding: 7px;
+  min-height: clamp(59px, 4.7vw, 83px);
+  background: white;
+  border: 1px solid #d5d6d9;
+  box-shadow: 0 4px 16px #1b20290a;
+  gap: 0.45em;
+  transition: border-color 0.24s;
+}
+#commandForm:focus-within {
+  border-color: #777981;
+}
+#commandForm input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  font-size: max(16px, 1.05em);
+  outline: none;
+  padding: 0 0 0 0.1em;
+  color: var(--ink);
+}
+#commandForm input::placeholder {
+  color: #777b81;
+  font-size: 0.94em;
+}
+#commandForm button {
+  width: clamp(44px, 3.4vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  flex: none;
+}
+#commandForm button svg {
+  width: 1.55em;
+  height: 1.55em;
+}
+#listen {
+  background: #eef0f3;
+}
+#listen:hover {
+  background: #e3e4e9;
+}
+#listen[aria-pressed='true'] {
+  background: var(--orange);
+  color: white;
+  animation: pulse 1s infinite;
+}
+#send {
+  background: var(--ink);
+  color: white;
+}
+#send:hover {
+  background: #43454a;
+}
+#commandForm.hasText #send {
+  background: #ec540f;
+}
+.privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.72em;
+  font-size: max(11px, 0.8em);
+  color: #71757c;
+  height: clamp(39px, 5.9dvh, 77px);
+}
+#feedback {
+  padding: 7px 10px;
+  font-size: 0.94em;
+  background: #fff2e7;
+  color: #8d350f;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+#transcript {
+  padding: 1.35em 0 0.6em;
+  overscroll-behavior: contain;
+}
+.msg {
+  margin-bottom: 1.48em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  animation: reveal 0.3s var(--curve);
+}
+.msg p {
+  line-height: 1.67;
+  font-size: 1.08em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.msg.user {
+  align-items: end;
+}
+.msg.user p {
+  max-width: 87%;
+  padding: 0.7em 1.07em;
+  background: #202125;
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+.speaker {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  margin-bottom: 0.52em;
+  font-weight: 630;
+}
+.speaker img {
+  width: 2.05em;
+  height: 2.05em;
+  object-fit: cover;
+  background: #ddd;
+  border-radius: 50%;
+}
+.speaker button {
+  width: 40px;
+  height: 40px;
+  color: #797d85;
+  margin: -6px;
+}
+.speaker button:hover {
+  color: #c74906;
+}
+#live .speaker button svg {
+  width: 1.17em;
+}
+.msg .actionToken {
+  margin-top: 0.65em;
+  color: #74502f;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 0.86em;
+}
+.actionToken:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+#tray,
+#liveConfirm {
+  position: absolute;
+  inset: 0;
+  background: #fafafc;
+  padding: 0 var(--card-pad);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  animation: reveal 0.25s var(--curve);
+}
+.trayHead b,
+#liveConfirm b {
+  font-weight: 600;
+  font-size: 1.16em;
+}
+.trayHead button {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.trayContent {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  padding: 0 0 1.5em;
+}
+.trayContent h3 {
+  font-size: 1.06em;
+  margin: 1.6em 0 0.84em;
+  font-weight: 570;
+}
+.trayContent div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65em;
+}
+#live .trayContent button {
+  border-radius: 24px;
+  background: white;
+  padding: 0.7em 1.13em;
+  min-height: 42px;
+  border: 1px solid #17192120;
+  font-size: 1em;
+  color: #373a40;
+}
+#live .trayContent button:hover {
+  background: #242528;
+  color: white;
+}
+#liveConfirm {
+  justify-content: center;
+  gap: 1.4em;
+}
+#liveConfirm p {
+  font-size: 1.07em;
+  line-height: 1.8;
+  color: #4a4e55;
+}
+#liveConfirm div {
+  display: flex;
+  gap: 1em;
+  justify-content: flex-end;
+}
+#liveConfirm button {
+  padding: 0 1.5em;
+  min-height: 44px;
+}
+
+#live {
+  --unit: clamp(14px, 1.028vw, 18px);
+}
+#live .hello p,
+#live .msg p {
+  font-size: max(16px, 1.06em);
+  text-wrap: pretty;
+}
+.hello p {
+  max-width: 96%;
+}
+#live .dragHint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+}
+#liveDock {
+  bottom: max(7dvh, 48px);
+}
+#live .privacy {
+  font-size: max(12px, 0.81em);
+}
+#live .talkCard {
+  box-shadow: 0 20px 70px #181e3012;
+}
+#live .msg {
+  margin-bottom: 1.14em;
+}
+#suggest button svg:nth-child(2) {
+  display: none;
+}
+#suggest button svg:first-child {
+  color: #191a20;
+}
+#live .hello h1 {
+  font-weight: 540;
+}
+#live .subtools button {
+  font-size: 14px;
+}
+#live .lens button {
+  font-size: 12px;
+}
+#live #nextHints button {
+  font-size: 13px;
+}
+#live .lens button span {
+  line-height: 1.1;
+}
+#live .lens button {
+  gap: 3px;
+}
+#live #send svg {
+  width: 1.45em;
+}
+#live #transcript .msg:last-child {
+  margin-bottom: 0.45em;
+}
+#live .liveLegend > span {
+  font-size: 14px;
+}
+#live .hello h1 i {
+  vertical-align: 0.04em;
+}
+#live .hello p {
+  line-height: 1.68;
+}
+#app[data-screen='live'] {
+  min-height: 0;
+}
+#app[data-screen='live'] #nav button[data-nav='live']:before {
+  background: #fc631a;
+}
+@media (max-height: 790px) and (min-width: 901px) {
+  #welcome {
+    gap: 3dvh;
+  }
+  .hello p {
+    margin-top: 0.75em;
+  }
+  #live #suggest button {
+    min-height: clamp(65px, 10.7dvh, 89px);
+    padding: 1.38dvh 1em;
+  }
+  .talkCard {
+    top: calc(var(--bar) + 1.2dvh);
+    bottom: 4dvh;
+  }
+}
+@media (max-width: 1140px) and (min-width: 901px) {
+  #live {
+    --wide: 386px;
+    --card-pad: 23px;
+  }
+  #live .hello h1 {
+    font-size: 29px;
+  }
+  #live .hello p {
+    max-width: none;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait), (max-width: 650px) and (min-height: 555px) {
+  #live {
+    --lx: clamp(16px, 5vw, 35px);
+    --chatH: clamp(337px, 48dvh, 510px);
+    --card-pad: var(--lx);
+    --unit: 14px;
+  }
+  #app[data-screen='live'] #top {
+    height: calc(56px + env(safe-area-inset-top));
+    padding-inline: var(--lx);
+  }
+  #theatre {
+    inset: 0 0 var(--chatH) 0;
+  }
+  #live .talkCard {
+    width: 100%;
+    max-width: none;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    height: var(--chatH);
+    border-radius: 24px 24px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .talkHead,
+  .trayHead {
+    min-height: clamp(46px, 6.25dvh, 69px);
+  }
+  .talkHead h2 {
+    font-size: 1.05em;
+  }
+  #live .talkTools button {
+    font-size: 13px;
+  }
+  .talkTools {
+    gap: 0.6em;
+  }
+  .liveLegend {
+    left: var(--lx);
+    top: calc(69px + env(safe-area-inset-top));
+    gap: 4px;
+  }
+  .liveLegend strong {
+    font-size: 26px;
+  }
+  #live .liveLegend > span {
+    font-size: 12px;
+  }
+  #liveDock {
+    left: var(--lx);
+    bottom: 14px;
+    gap: 0;
+  }
+  #live #present {
+    height: 42px;
+    font-size: 13px;
+    gap: 0.46em;
+    padding: 0 1.06em;
+  }
+  #live .dragHint {
+    display: none;
+  }
+  #viewTools {
+    top: auto;
+    bottom: 14px;
+    left: auto;
+    right: var(--lx);
+    flex-direction: row;
+    gap: 6px;
+    transform: none;
+  }
+  .lens {
+    flex-direction: row;
+    gap: 2px;
+    padding: 2px;
+  }
+  #live .lens button {
+    width: 39px;
+    font-size: 13px;
+  }
+  #live .lens span {
+    display: none;
+  }
+  #live #resetPose {
+    width: 44px;
+  }
+  #live .lens button svg {
+    width: 19px;
+    height: 19px;
+  }
+  #orbitFloor {
+    bottom: 6%;
+    height: 13%;
+  }
+  #welcome {
+    gap: clamp(10px, 2dvh, 21px);
+    padding: 0.6em 0 0.1em;
+    justify-content: safe center;
+  }
+  #live .hello h1 {
+    font-size: clamp(23px, 3dvh, 33px);
+  }
+  #live .hello p {
+    margin-top: 0.44em;
+    font-size: 14px;
+    max-width: none;
+    line-height: 1.42;
+  }
+  #live #suggest {
+    gap: 8px;
+  }
+  #live #suggest button {
+    flex-direction: row;
+    align-items: center;
+    min-height: clamp(43px, 5.6dvh, 60px);
+    justify-content: start;
+    padding: 0 1em;
+    text-align: left;
+    font-size: 14px;
+    gap: 0.8em;
+    border-radius: 11px;
+  }
+  #live #suggest button svg:first-child {
+    width: 1.36em;
+    height: 1.36em;
+  }
+  .subtools {
+    min-height: 39px;
+    margin: 0;
+  }
+  .subtools button {
+    height: 39px;
+  }
+  #live .subtools button {
+    font-size: 13px;
+  }
+  #live #nextHints button {
+    font-size: 12px;
+  }
+  #commandForm {
+    padding: 4px;
+    min-height: 53px;
+    gap: 5px;
+  }
+  #commandForm input {
+    font-size: 16px;
+  }
+  #live .privacy {
+    font-size: 11px;
+    height: clamp(25px, 4dvh, 42px);
+  }
+  .msg p {
+    font-size: 15px;
+  }
+  #transcript {
+    padding: 10px 0 5px;
+  }
+  #engineStatus {
+    top: 70px;
+  }
+  #stageInfo {
+    top: 60px;
+    bottom: auto;
+    width: 30%;
+    max-width: 180px;
+  }
+  #stageInfo img {
+    max-height: 119px;
+    object-fit: contain;
+  }
+  #stageInfo p {
+    font-size: 12px;
+    padding: 0.44em 0.65em;
+  }
+  #stageInfo button {
+    width: 30px;
+    height: 30px;
+    right: 3px;
+    top: 3px;
+  }
+  #feedback {
+    font-size: 12px;
+    padding: 0.45em 0.7em;
+    margin: 0 0 4px;
+  }
+  #live .talkTools #clearChat {
+    margin-right: -10px;
+  }
+  #liveConfirm {
+    font-size: 14px;
+  }
+}
+@media (max-height: 750px) and (orientation: portrait) {
+  #live {
+    --chatH: clamp(297px, 48.5dvh, 363px);
+  }
+  #live .hello p {
+    display: none;
+  }
+  #live #suggest button {
+    padding: 0 0.75em;
+    font-size: 13px;
+  }
+  #welcome {
+    gap: 12px;
+  }
+  #live .privacy {
+    height: 26px;
+  }
+  #live .hello h1 {
+    font-size: 22px;
+  }
+  .liveLegend {
+    top: 56px;
+  }
+  #app[data-screen='live'] #top {
+    height: 52px;
+  }
+}
+@media (max-width: 365px) and (orientation: portrait) {
+  #live #suggest button {
+    font-size: 12px;
+    gap: 0.42em;
+  }
+  #live .privacy {
+    display: none;
+  }
+  #live #composer {
+    padding-bottom: 10px;
+  }
+  #live .hello h1 {
+    font-size: 20px;
+  }
+  #live .subtools button {
+    font-size: 12px;
+  }
+  #live .talkTools button {
+    font-size: 12px;
+  }
+  #nextHints button {
+    padding-inline: 7px;
+  }
+}
+@media (max-height: 650px) and (orientation: landscape),
+  (min-width: 651px) and (max-width: 900px) and (orientation: landscape) {
+  #live {
+    --wide: clamp(316px, 41.8vw, 515px);
+    --unit: 14px;
+    --card-pad: 18px;
+  }
+  #live .talkCard {
+    top: calc(var(--bar) + 4px);
+    bottom: 2.5dvh;
+    right: 3vw;
+    border-radius: 18px;
+  }
+  .liveLegend {
+    top: calc(var(--bar) + 5px);
+    left: 3vw;
+  }
+  .liveLegend strong {
+    font-size: 25px;
+  }
+  #live .liveLegend > span {
+    font-size: 12px;
+  }
+  #viewTools {
+    left: 3vw;
+    gap: 6px;
+  }
+  .lens {
+    padding: 3px;
+    gap: 2px;
+  }
+  #live .lens span,
+  #live .dragHint {
+    display: none;
+  }
+  #live .lens button,
+  #live #resetPose {
+    width: 40px;
+  }
+  #liveDock {
+    bottom: 4dvh;
+    left: 3vw;
+  }
+  #live #present {
+    height: 42px;
+    padding: 0 1.2em;
+    font-size: 13px;
+  }
+  #welcome {
+    gap: 12px;
+    justify-content: safe center;
+  }
+  #live .hello h1 {
+    font-size: 23px;
+  }
+  #live .hello p {
+    margin-top: 0.44em;
+    font-size: 14px;
+  }
+  #live #suggest button {
+    min-height: 46px;
+    font-size: 13px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    padding: 0 0.7em;
+    gap: 8px;
+    border-radius: 10px;
+  }
+  #live #suggest button svg:first-child {
+    width: 1.28em;
+    height: 1.28em;
+  }
+  .talkHead,
+  .trayHead {
+    min-height: 45px;
+  }
+  #commandForm {
+    padding: 3px;
+    min-height: 48px;
+  }
+  #live #commandForm button {
+    width: 40px;
+  }
+  #live .privacy {
+    height: 26px;
+  }
+  .subtools,
+  .subtools button {
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+  }
+  #live .subtools button {
+    font-size: 12px;
+  }
+  #live #nextHints button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  #live .msg p {
+    font-size: 14px;
+  }
+  #live #transcript {
+    padding: 8px 0;
+  }
+}
+@media (max-height: 498px) and (orientation: landscape) {
+  #live {
+    --card-pad: 14px;
+  }
+  #live .hello p,
+  #live .privacy {
+    display: none;
+  }
+  #live #composer {
+    padding-bottom: 7px;
+  }
+  #welcome {
+    gap: 9px;
+    padding: 5px 0;
+  }
+  #viewTools {
+    top: 57%;
+  }
+  #app[data-screen='live'] #top {
+    height: 46px;
+  }
+  #live .talkCard {
+    top: 47px;
+  }
+  .liveLegend {
+    top: 51px;
+    gap: 0.3em;
+  }
+  #live .liveLegend strong {
+    font-size: 21px;
+  }
+  #live .liveLegend > span {
+    font-size: 11px;
+  }
+  #live #suggest button {
+    min-height: 40px;
+  }
+  #live .hello h1 {
+    font-size: 20px;
+  }
+  #live .talkHead h2 {
+    font-size: 14px;
+  }
+  #live #present {
+    font-size: 12px;
+    height: 39px;
+  }
+  #live .lens button,
+  #live #resetPose {
+    width: 33px;
+  }
+  #live #commandForm input {
+    font-size: 14px;
+  }
+  #live .talkHead {
+    min-height: 40px;
+  }
+  #stageInfo {
+    bottom: 15px;
+  }
+}
+@media (max-height: 370px) and (orientation: landscape) {
+  #live .hello {
+    display: none;
+  }
+  #live .talkHead {
+    min-height: 36px;
+  }
+  #live #suggest {
+    gap: 6px;
+  }
+  .liveLegend strong {
+    display: none;
+  }
+}
+@media (max-width: 705px) and (orientation: landscape) {
+  #live {
+    --wide: 49vw;
+  }
+  #live #suggest button {
+    font-size: 12px;
+    padding: 0 0.45em;
+    gap: 5px;
+  }
+  #live .talkTools span {
+    display: none;
+  }
+}
+@media (max-height: 580px) and (orientation: portrait) {
+  #live .hello {
+    display: none;
+  }
+  #live .talkCard {
+    min-height: 250px;
+  }
+}
+@media (min-aspect-ratio: 2/1) and (min-height: 651px) {
+  .talkCard #welcome {
+    gap: 1.8dvh;
+  }
+  #live #suggest button {
+    min-height: 10dvh;
+  }
+}
+
+#live #talkNow {
+  margin-left: auto;
+  color: #ba4108;
+  display: flex;
+  gap: 0.42em;
+  font-weight: 560;
+}
+#live #talkNow svg {
+  stroke-width: 2.1;
+}
+#live #talkNow.inCall {
+  background: #191a1d;
+  color: #fff;
+  border-radius: 5em;
+  padding: 0 0.95em;
+  min-height: 32px;
+  height: 2.5em;
+}
+#live #talkNow.inCall svg {
+  color: #ff8042;
+}
+#live #talkNow:not(.inCall):has(~ #nextHints button) {
+  display: none;
+}
+#live #talkNow.inCall ~ #nextHints,
+#live #talkNow.inCall ~ #stopAction {
+  display: none;
+}
+#live #talkNow:not(.inCall):has(~ #stopAction:not([hidden])) {
+  display: none;
+}
+#live #talkNow:not(.inCall):not(:has(~ #nextHints button)) ~ #nextHints {
+  display: none;
+}
+#live #listen:not([aria-pressed='true']) {
+  background: #fff0e8;
+  color: #c8490b;
+}
+#live #listen:not([aria-pressed='true']):hover {
+  background: #ffe1cc;
+}
+#live .privacy {
+  gap: 0.58em;
+}
+#liveConfirm {
+  overflow-y: auto;
+  justify-content: safe center;
+  padding-block: 1.4em;
+}
+#live #liveConfirm button {
+  white-space: nowrap;
+}
+#live #liveConfirm p {
+  white-space: pre-line;
+}
+#live .msg .speaker em {
+  font-style: normal;
+  letter-spacing: 0.015em;
+  font-size: 0.82em;
+  color: #8a4c31;
+}
+#live .msg.thinking p {
+  color: #585b62;
+}
+#live .msg.thinking p:after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.32em;
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background: #f56923;
+  animation: pulse 0.85s infinite;
+  vertical-align: middle;
+}
+#feedback {
+  font-size: 0.9em;
+}
+#live #welcome {
+  justify-content: safe center;
+}
+#live .subtools {
+  align-items: center;
+}
+#live #transcript {
+  overscroll-behavior: contain;
+}
+@media (max-width: 820px), (max-height: 680px) {
+  #live #liveConfirm {
+    gap: 10px;
+    padding-block: 14px;
+  }
+  #live #liveConfirm p {
+    line-height: 1.52;
+    font-size: 14px;
+  }
+  #live #feedback {
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+  #live #liveConfirm button {
+    padding: 0 1em;
+  }
+}
+@media (max-height: 498px) and (orientation: landscape) {
+  #live #composer {
+    padding-bottom: 1px;
+  }
+  #live #composer .privacy {
+    display: flex;
+    height: 24px;
+    font-size: 11px;
+  }
+  #live #liveConfirm p {
+    font-size: 13px;
+  }
+}
+
+#live #privacyNote {
+  font-size: 1em;
+  gap: 0.54em;
+  color: #60636b;
+  height: 100%;
+  line-height: 1.2;
+}
+#privacyNote i {
+  background: #20956a;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+#live #privacyNote svg {
+  height: 1.08em;
+  width: 1.08em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+}
+#live #privacyNote:hover {
+  color: #a43b09;
+}
+#live #talkNow {
+  background: #18191b;
+  color: #fff;
+  height: 39px;
+  min-height: 37px;
+  border-radius: 50px;
+  padding: 0 1.16em;
+  font-weight: 550;
+}
+#live #talkNow svg {
+  color: #ff7d42;
+}
+#live #talkNow:hover {
+  background: #343537;
+  transform: translateY(-1px);
+}
+#live #talkNow.inCall {
+  background: #ad3b0a;
+}
+#live #talkNow.inCall svg {
+  color: white;
+}
+#live .msg .speaker em {
+  color: #84644f;
+}
+#live .subtools {
+  margin-bottom: 0.6em;
+}
+#live .privacy {
+  font-size: 12px;
+}
+@media (max-height: 780px), (max-width: 820px) {
+  #live .subtools {
+    margin-bottom: 4px;
+  }
+  #live #talkNow {
+    height: 33px;
+    min-height: 32px;
+    font-size: 13px;
+  }
+  #live #privacyNote {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 355px) {
+  #live #talkNow {
+    padding-inline: 0.8em;
+    font-size: 12px;
+  }
+  #live #suggest button {
+    font-size: 12px;
+  }
+}

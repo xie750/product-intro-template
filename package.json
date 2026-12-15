@@ -1,0 +1,19 @@
+{
+  "name": "product-intro-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "可配置的产品介绍模板，支持功能展示、语音问答和 3D 互动演示",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "config": {
+    "product": "forma"
+  },
+  "scripts": {
+    "create": "node scripts/create.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node tests/dialogue.cjs && node tests/scenes.cjs && node tests/build.mjs && node tests/api.cjs"
+  }
+}

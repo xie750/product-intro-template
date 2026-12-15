@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>产品介绍</title>
+    <style>
+      /* STYLES */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wordmark"><i aria-hidden="true"></i><span id="brand"></span></div>
+      <button id="showSpecs" aria-haspopup="dialog">
+        产品参数
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="showcase" aria-label="产品展示">
+        <div class="intro">
+          <p id="category"></p>
+          <h1 id="model"></h1>
+          <p id="tagline"></p>
+          <p id="description"></p>
+        </div>
+        <figure>
+          <img id="photo" alt="" />
+          <figcaption>
+            <button id="prev" aria-label="上一项">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            </button>
+            <span id="count" aria-live="polite"></span>
+            <button id="next" aria-label="下一项">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </figcaption>
+        </figure>
+        <div id="features" role="group" aria-label="功能亮点"></div>
+      </section>
+
+      <section class="qa" aria-labelledby="askTitle">
+        <div>
+          <h2 id="askTitle">产品问答</h2>
+          <p id="status" role="status"></p>
+        </div>
+        <div>
+          <form id="ask">
+            <button id="mic" type="button" aria-label="语音输入" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+              </svg>
+            </button>
+            <input
+              id="question"
+              aria-label="输入产品问题"
+              placeholder="想了解什么？"
+              maxlength="240"
+              autocomplete="off"
+              required
+            />
+            <button id="read" type="button" aria-label="朗读回答" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 4 5 9H2v6h3l6 5z" />
+                <path class="muted" d="m16 10 5 5m0-5-5 5" />
+                <path class="loud" d="M15 9q3 3 0 6M18 6q6 6 0 12" />
+              </svg>
+            </button>
+            <button id="send" type="submit" aria-label="发送">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+            </button>
+          </form>
+          <p id="answer" aria-live="polite"></p>
+          <p id="dataNote"></p>
+        </div>
+      </section>
+    </main>
+    <dialog id="details" aria-labelledby="specTitle">
+      <form method="dialog">
+        <h2 id="specTitle">产品参数</h2>
+        <button aria-label="关闭" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+      </form>
+      <dl id="specs"></dl>
+    </dialog>
+    <script>
+      /* APP */
+    </script>
+  </body>
+</html>

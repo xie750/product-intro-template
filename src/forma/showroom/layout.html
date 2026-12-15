@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ececee" />
+    <meta name="color-scheme" content="light" />
+    <title>{{brand}} {{model}} · 在线体验</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='black'/%3E%3Cpath fill='white' d='M3 28l11-16h5L8 28zm8 0 11-16h5L16 28zm8 0 11-16h5L24 28z'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* STYLES */
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
+      <defs>
+        <symbol id="mark" viewBox="0 0 61 27">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M0 27 21 0h7L7 27zm11 0L32 0h7L18 27zm11 0L43 0h7L29 27zm11 0L54 0h7L40 27z"
+          />
+        </symbol>
+        <symbol id="full" viewBox="0 0 24 24">
+          <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+        </symbol>
+        <symbol id="exitfull" viewBox="0 0 24 24">
+          <path d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+        <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M5.5 5.5h13v13" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path
+            d="M7 4.8a.8.8 0 0 1 1.2-.69l12 7.2a.8.8 0 0 1 0 1.38l-12 7.2A.8.8 0 0 1 7 19.2Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.7 8.7 0 1 1 1.4 7" /></symbol>
+        <symbol id="dots" viewBox="0 0 24 24" stroke="none" fill="currentColor">
+          <path d="M0 0h0" />
+          <g id="row1">
+            <circle cx="4" cy="4" r="1" />
+            <circle cx="9.3" cy="4" r="1.15" />
+            <circle cx="14.7" cy="4" r="1.15" />
+            <circle cx="20" cy="4" r="1" />
+          </g>
+          <g id="row2">
+            <circle cx="4" cy="9.3" r="1.15" />
+            <circle cx="9.3" cy="9.3" r="1.8" />
+            <circle cx="14.7" cy="9.3" r="1.8" />
+            <circle cx="20" cy="9.3" r="1.15" />
+          </g>
+          <use href="#row2" y="5.4" />
+          <use href="#row1" y="16" />
+        </symbol>
+        <symbol id="download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+        </symbol>
+        <symbol id="vol" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6" />
+        </symbol>
+        <symbol id="rotate" viewBox="0 0 24 24">
+          <path d="M20 5v5h-5m5 0A8.5 8.5 0 1 0 19 17" />
+          <path d="M12 8v4l3 2" />
+        </symbol>
+        <clipPath id="figureCut" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0009765625,0.00065104167)"
+            d="M419 166 C419 112 463 70 510 70 C560 70 602 107 602 151 Q602 178 577 201 L565 204 560 216 Q591 253 561 262 L570 281 610 302 658 309 667 317 674 308 Q741 326 717 417 L719 444 723 536 725 551 Q751 594 743 658 L740 702 743 762 741 767 740 775 742 831 725 867 713 885 688 902 680 899 682 883 694 882 683 880 684 873 705 861 712 827 708 807 698 822 688 852 678 852 681 830 690 796 708 769 705 757 698 701 Q696 681 681 648 Q665 604 676 564 L668 540 Q645 482 640 422 Q620 480 597 513 Q567 567 596 608 L615 645 621 671 625 668 Q647 679 652 788 Q655 848 641 898 Q630 937 628 985 L628 1019 Q663 1081 644 1165 Q623 1274 638 1348 L643 1392 655 1415 Q669 1446 644 1446 L591 1445 Q575 1446 575 1410 L589 1300 Q593 1242 568 1159 Q555 1115 570 1028 L562 981 Q557 916 532 814 L534 771 526 758 488 758 482 775 479 824 Q453 952 447 1005 L442 1032 Q459 1112 439 1169 Q412 1264 429 1352 L436 1425 427 1430 427 1440 Q402 1453 352 1442 L352 1428 367 1400 379 1282 Q378 1202 366 1159 Q351 1094 384 1021 L383 970 Q380 932 369 884 Q354 805 370 722 Q376 678 391 669 L396 673 401 647 417 607 421 608 Q445 567 416 511 Q387 459 378 421 Q372 469 346 540 L338 563 Q347 625 328 661 L313 714 307 753 308 765 302 766 320 787 331 823 334 851 325 852 308 810 304 811 302 850 309 861 327 875 327 879 317 878 331 890 329 901 320 901 307 892 285 868 269 829 270 772 275 766 269 759 273 705 269 626 Q269 588 291 552 L299 443 301 415 C285 349 314 316 350 308 L357 317 366 310 399 308 476 277 478 246 Q443 266 437 235 Q420 197 419 166Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+    <div id="app" data-screen="home" data-slide="0">
+      <header id="top">
+        <button class="brand" aria-label="{{brand}} 首页" data-nav="home">
+          <svg aria-hidden="true"><use href="#mark" /></svg><span>{{brand}}</span>
+        </button>
+        <nav id="nav" aria-label="主导航">
+          <button data-nav="home" aria-current="page">产品概览</button>
+          <button data-nav="live">在线体验</button>
+          <button data-nav="parts">机体解析</button>
+          <button data-nav="spec">技术规格</button>
+          <button data-nav="gallery">影像图集</button>
+        </nav>
+        <div class="utilities">
+          <button id="sound" class="sound" aria-label="环境声" title="开启环境声" aria-pressed="false">
+            <span class="bars" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+            ></span>
+          </button>
+          <button id="fullscreen" class="pill" title="全屏体验">
+            <span>全屏体验</span><svg><use href="#full" /></svg>
+          </button>
+          <button id="menu" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+            <i></i><i></i>
+          </button>
+        </div>
+      </header>
+      <main>
+        <!-- LIVE -->
+        <section id="showroom" class="screen" aria-label="产品展示">
+          <div id="stage" class="stage" aria-roledescription="轮播图" aria-label="{{model}} 机身特写">
+            <div class="photo primary current" data-id="0">
+              <img
+                id="cover"
+                src="assets/hero.webp"
+                alt="{{model}}，象牙白外壳、深色镜面面罩和橙色线束的概念人形机器人"
+                width="1448"
+                height="1086"
+                draggable="false"
+                fetchpriority="high"
+              />
+              <button
+                class="pin vision"
+                style="--x: 47.5%; --y: 35%"
+                data-go="1"
+                aria-label="查看感知系统"
+              >
+                <span
+                  ><svg><use href="#plus" /></svg></span
+                ><em>感知系统</em>
+              </button>
+              <button
+                class="pin joint"
+                style="--x: 65%; --y: 55.6%"
+                data-go="2"
+                aria-label="查看关节系统"
+              >
+                <span
+                  ><svg><use href="#plus" /></svg></span
+                ><em>关节系统</em>
+              </button>
+            </div>
+            <div class="photo eye" data-id="1" inert aria-hidden="true">
+              <img
+                src="assets/portrait.webp"
+                width="1448"
+                height="1086"
+                alt="环形声学模块与包裹式镜面感知面罩"
+                draggable="false"
+              />
+            </div>
+            <div class="photo spine" data-id="2" inert aria-hidden="true">
+              <img
+                src="assets/motion.webp"
+                width="1448"
+                height="1086"
+                alt="颈部金属连杆与肩关节组件"
+                draggable="false"
+              />
+            </div>
+            <div class="photo hand" data-id="3" inert aria-hidden="true">
+              <img
+                src="assets/touch.webp"
+                width="1448"
+                height="1086"
+                alt="机械手以指尖轻托琥珀色玻璃球"
+                draggable="false"
+              />
+            </div>
+          </div>
+          <div id="copy">
+            <div class="story opening" data-chapter="0">
+              <p class="eyebrow">{{categoryEn}}</p>
+              <h1 aria-label="{{model}}">{{heading}}</h1>
+              <p class="chinese">{{category}}</p>
+              <div class="actions">
+                <button class="pill primaryCta" data-nav="live">
+                  在线体验<svg><use href="#forward" /></svg>
+                </button>
+                <button class="playCta" data-film>
+                  <i
+                    ><svg><use href="#play" /></svg></i
+                  >观看短片
+                </button>
+              </div>
+            </div>
+          </div>
+          <footer id="deck">
+            <div class="strip" aria-label="切换机体视图"></div>
+            <div class="carouselNav">
+              <button class="circle" id="prev" aria-label="上一张">
+                <svg><use href="#back" /></svg>
+              </button>
+              <button class="circle" id="next" aria-label="下一张">
+                <svg><use href="#forward" /></svg>
+              </button>
+            </div>
+            <button aria-label="点云视图" class="pill glass" id="pointBtn">
+              <svg><use href="#dots" /></svg>点云视图
+            </button>
+          </footer>
+        </section>
+        <section id="spec" class="screen" aria-labelledby="specTitle" hidden>
+          <div class="specSheet">
+            <div class="specCopy">
+              <p class="eyebrow">{{model}} &nbsp; / &nbsp; SPECIFICATIONS</p>
+              <h2 id="specTitle">技术规格</h2>
+              <div class="tabs" role="group" aria-label="规格分类">
+                <button data-spec="0" aria-pressed="true">机身</button>
+                <button data-spec="1" aria-pressed="false">运动</button>
+                <button data-spec="2" aria-pressed="false">感知</button>
+              </div>
+              <dl id="specRows" aria-live="polite"></dl>
+              <p class="note">{{model}} 为概念设计，所有参数均为设计设定。</p>
+            </div>
+            <div class="measurement">
+              <div class="figure">
+                <img
+                  src="assets/body.webp"
+                  alt="{{model}} 全身比例正视图"
+                  width="1024"
+                  height="1536"
+                  draggable="false"
+                />
+                <div class="scaleHeight"><span>{{height}}</span></div>
+                <div class="scaleWidth"><span>{{width}}</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="gallery" class="screen" aria-labelledby="galleryTitle" hidden>
+          <div class="galleryHead">
+            <div>
+              <p class="eyebrow">{{model}} &nbsp; / &nbsp; GALLERY</p>
+              <h2 id="galleryTitle">影像图集</h2>
+            </div>
+            <button class="playCta" data-film>
+              <i
+                ><svg><use href="#play" /></svg></i
+              >观看短片
+            </button>
+          </div>
+          <div id="grid"></div>
+        </section>
+      </main>
+      <div role="status" aria-live="polite" class="sr" id="status"></div>
+    </div>
+    <dialog id="viewer" aria-label="照片浏览">
+      <div class="frameHeader">
+        <div class="frameName">
+          <svg><use href="#mark" /></svg>{{brand}} <span>/ &nbsp; {{model}}</span>
+        </div>
+        <div class="align">
+          <a id="save" href="#" download aria-label="保存当前照片" title="保存当前照片"
+            ><svg><use href="#download" /></svg
+          ></a>
+          <button data-exit class="circle" aria-label="关闭照片">
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="imageCanvas"><img alt="" draggable="false" /></div>
+      <div class="frameFooter">
+        <p id="caption" aria-live="polite"></p>
+        <div class="align">
+          <button id="previousImage" class="circle" aria-label="上一幅">
+            <svg><use href="#back" /></svg></button
+          ><button id="nextImage" class="circle" aria-label="下一幅">
+            <svg><use href="#forward" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="film" aria-label="{{model}} 概念短片">
+      <div id="filmArt" aria-hidden="true"></div>
+      <div class="frameHeader">
+        <div class="frameName">
+          <svg><use href="#mark" /></svg>{{brand}} <span>/ &nbsp; {{model}}</span>
+        </div>
+        <button data-exit class="circle" aria-label="关闭短片">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="subtitles" aria-live="off"><span></span><strong></strong></div>
+      <div class="transport">
+        <button id="filmToggle" aria-label="暂停">
+          <svg><use href="#pause" /></svg>
+        </button>
+        <span id="elapsed">00:00</span
+        ><input
+          type="range"
+          id="scrub"
+          value="0"
+          min="0"
+          max="24"
+          step="0.05"
+          aria-label="播放进度"
+        /><span>00:24</span>
+        <button id="filmSound" aria-label="开启配乐">
+          <svg><use href="#mute" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="cloud" aria-label="{{model}} 点云模拟">
+      <canvas
+        id="cloudCanvas"
+        role="img"
+        aria-label="{{model}} 头肩肖像粒子效果，可拖动或使用方向键改变视角"
+      ></canvas>
+      <div class="frameHeader">
+        <div class="frameName">
+          <svg><use href="#mark" /></svg>{{brand}} <span>/ &nbsp; {{model}}</span>
+        </div>
+        <button data-exit class="circle" aria-label="关闭点云视图">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="cloudText">
+        <p class="eyebrow">{{model}} &nbsp; / &nbsp; POINT CLOUD</p>
+        <h2>点云视图</h2>
+        <p class="instruction">拖动调整视角</p>
+      </div>
+      <div class="frameFooter">
+        <div class="cloudStats"><span id="pointCount"></span><span>视觉模拟</span></div>
+        <div class="align">
+          <button id="rescan" class="pill">
+            <svg><use href="#again" /></svg>重新扫描
+          </button>
+          <button id="reset" class="circle" title="复位视角" aria-label="复位视角">
+            <svg><use href="#rotate" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <!-- THREE -->
+    <script>
+      'use strict';
+      /* APP */
+    </script>
+  </body>
+</html>

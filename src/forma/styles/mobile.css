@@ -1,0 +1,846 @@
+@media (min-aspect-ratio: 2/1) {
+  .photo.primary {
+    width: 75vw;
+    top: min(0px, 15dvh - 7vw);
+    left: 70%;
+  }
+  .photo.eye {
+    width: 73vw;
+  }
+  .photo.hand {
+    width: 64vw;
+    left: 74%;
+    top: min(0px, 15dvh - 8.2vw);
+  }
+  .opening h1 {
+    font-size: min(14vw, 28dvh);
+  }
+  .actions {
+    margin-top: 4dvh;
+  }
+}
+@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 1/1), (max-width: 1120px) {
+  :root {
+    --left: 5.3vw;
+    --margin: 4.1vw;
+  }
+  .carouselNav .circle {
+    background: #f4f5f7c9;
+  }
+  .strip,
+  .carouselNav {
+    gap: 9px;
+  }
+  #deck {
+    gap: 20px;
+  }
+  .primaryCta {
+    gap: 1.2em;
+    padding: 0 1.47em;
+  }
+  .actions {
+    gap: 20px;
+  }
+  .playCta {
+    gap: 0.65em;
+  }
+  .feature {
+    max-width: 87%;
+  }
+  .feature .summary {
+    line-height: 1.72;
+  }
+  .specCopy {
+    width: 39vw;
+  }
+  .photo.hand {
+    width: max(79vw, 134dvh);
+    left: 77%;
+    translate: -46% 0;
+  }
+  .photo.spine {
+    left: 77%;
+  }
+  .strip button {
+    width: 6.1vw;
+    min-width: 58px;
+    aspect-ratio: 1.32;
+  }
+  .photo.eye {
+    left: 73%;
+  }
+}
+@media (max-width: 970px) {
+  #nav {
+    gap: 22px;
+  }
+  #nav button {
+    font-size: 13px;
+  }
+  #nav button:before {
+    left: -10px;
+    width: 5px;
+    height: 5px;
+  }
+  #fullscreen {
+    padding: 0;
+    width: 44px;
+  }
+  #fullscreen span {
+    display: none;
+  }
+  .utilities {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .shot {
+    aspect-ratio: 1.29;
+  }
+  .playCta {
+    font-size: 13px;
+  }
+  .playCta i {
+    height: 44px;
+  }
+  .feature .summary {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 14px;
+  }
+}
+@media (max-width: 810px) {
+  #top {
+    --bar: calc(66px + env(safe-area-inset-top));
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .utilities {
+    gap: 4px;
+  }
+  #menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    margin-right: -7px;
+  }
+  #menu i {
+    background: currentColor;
+    width: 23px;
+    height: 1.7px;
+    transition: transform 0.24s;
+  }
+  .menuOpen #menu i:first-child {
+    transform: translateY(3.35px) rotate(45deg);
+  }
+  .menuOpen #menu i:last-child {
+    transform: translateY(-3.35px) rotate(-45deg);
+  }
+  #fullscreen {
+    background: transparent;
+    color: var(--text);
+  }
+  #fullscreen svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.9;
+  }
+  .bars {
+    gap: 1.8px;
+  }
+  #nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    translate: 0;
+    left: 0;
+    background: #f3f4f6;
+    padding: 8px var(--left) 18px;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 21px 35px #12151b15;
+  }
+  #nav button {
+    width: 100%;
+    justify-content: flex-start;
+    height: 58px;
+    border-top: 1px solid #1e1e231c;
+    font-weight: 550;
+    font-size: 16px;
+  }
+  #nav button:before {
+    left: auto;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+  }
+  #app.menuOpen #top {
+    background: #f3f4f6;
+  }
+  .menuOpen #nav {
+    display: flex;
+  }
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specCopy {
+    width: 43vw;
+  }
+  .metrics div:first-child {
+    padding-right: 18px;
+  }
+  .metrics div + div {
+    padding-left: 18px;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 690px) and (min-height: 520px) {
+  :root {
+    --margin: 5.6vw;
+    --left: 6vw;
+    --bar: calc(68px + env(safe-area-inset-top));
+    --cut: min(54dvh, 100dvh - 322px - env(safe-area-inset-bottom));
+    --foot: calc(clamp(72px, 10.4dvh, 110px) + env(safe-area-inset-bottom));
+  }
+  #app {
+    min-height: 510px;
+  }
+  #showroom {
+    background: #f3f4f6;
+    --cut: max(196px, min(54dvh, 100dvh - 322px - env(safe-area-inset-bottom)));
+  }
+  #showroom:before {
+    display: none;
+  }
+  #showroom:after,
+  #app:not([data-slide='0']) #showroom:after {
+    background: linear-gradient(#e6e7ebf0, #e6e7eb71 60%, transparent);
+    height: calc(var(--bar) * 1.55);
+  }
+  .stage {
+    bottom: auto;
+    height: var(--cut);
+    background: #c2c3cb;
+  }
+  .photo.primary,
+  .photo.eye,
+  .photo.spine,
+  .photo.hand {
+    width: max(100%, calc(var(--cut) * 1.45));
+    top: 0;
+    left: 50%;
+    translate: -58% 0;
+  }
+  .photo.primary {
+    width: max(114%, calc(var(--cut) * 1.62));
+    top: max(0px, calc(var(--bar) - var(--cut) * 0.145));
+    left: 53%;
+    translate: -58% 0;
+  }
+  .photo.eye {
+    top: calc(var(--bar) - 20px);
+    width: max(121%, calc(var(--cut) * 1.42));
+    translate: -58% 0;
+  }
+  .photo.spine {
+    width: max(124%, calc(var(--cut) * 1.45));
+    translate: -59% 0;
+  }
+  .photo.hand {
+    translate: -50% 0;
+    width: max(119%, calc(var(--cut) * 1.345));
+    top: max(0px, calc(var(--bar) - var(--cut) * 0.17));
+  }
+  .photo img,
+  .photo.primary img,
+  .photo.eye img,
+  .photo.spine img,
+  .photo.hand img {
+    mask-image: linear-gradient(transparent, #000 12%);
+    mask-composite: add;
+  }
+  .photo.eye img {
+    mask-image: linear-gradient(transparent, #000 6%);
+  }
+  .photo.spine img {
+    mask-image: none;
+  }
+  .pin {
+    width: 48px;
+  }
+  .pin em {
+    display: none;
+  }
+  #copy {
+    top: var(--cut);
+    bottom: var(--foot);
+    left: var(--left);
+    right: var(--left);
+    width: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+  }
+  .story {
+    width: 100%;
+  }
+  .eyebrow {
+    font-size: clamp(11px, 1.36dvh, 15px);
+    gap: 10px;
+  }
+  .eyebrow:before {
+    width: 2.1em;
+  }
+  .opening h1 {
+    font-size: clamp(72px, min(25vw, 11.7dvh), 148px);
+    line-height: 0.98;
+    margin-top: 0.08em;
+    margin-bottom: 0.095em;
+  }
+  .chinese {
+    font-size: clamp(19px, 2.5dvh, 30px);
+    letter-spacing: 0.115em;
+  }
+  .actions {
+    margin-top: clamp(16px, 2.8dvh, 32px);
+    gap: clamp(16px, 6.2vw, 36px);
+  }
+  .primaryCta {
+    font-size: 15px;
+    height: clamp(46px, 6.1dvh, 60px);
+    gap: 1.7em;
+    padding: 0 1.65em;
+  }
+  .playCta {
+    font-size: 14px;
+    gap: 0.75em;
+  }
+  #deck {
+    position: static;
+  }
+  .strip,
+  .carouselNav {
+    position: absolute;
+    bottom: 0;
+    height: var(--foot);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    z-index: 5;
+    gap: clamp(8px, 2.65vw, 14px);
+  }
+  .strip {
+    left: var(--left);
+  }
+  .strip button {
+    min-width: 0;
+    width: clamp(42px, calc(20vw - 26px), 88px);
+    height: clamp(44px, 5.9dvh, 65px);
+    border-radius: 7px;
+  }
+  .strip button:after {
+    inset: -3px;
+    border-radius: 9px;
+  }
+  .carouselNav {
+    right: var(--left);
+    gap: 8px;
+  }
+  .carouselNav .circle {
+    background: transparent;
+  }
+  .glass {
+    height: 44px;
+    font-size: 12px;
+    position: absolute;
+    z-index: 6;
+    right: var(--left);
+    top: calc(var(--cut) - 62px);
+    padding: 0 1.1em;
+    gap: 0.5em;
+  }
+  .glass svg {
+    width: 18px;
+    height: 18px;
+  }
+  .feature {
+    max-width: 100%;
+  }
+  .feature h2 {
+    font-size: clamp(34px, 4.55dvh, 62px);
+    margin-top: 0.4em;
+  }
+  .feature .summary {
+    font-size: clamp(14px, 1.85dvh, 19px);
+    line-height: 1.69;
+    margin-top: 1em;
+    max-width: 29em;
+  }
+  .metrics {
+    margin-top: clamp(20px, 3.45dvh, 38px);
+  }
+  .metrics div:first-child {
+    padding-right: 2.2em;
+  }
+  .metrics div + div {
+    padding-left: 2.2em;
+  }
+  .metrics dd {
+    font-size: clamp(27px, 3.9dvh, 44px);
+  }
+  .metrics dt {
+    margin-top: 0.4em;
+    font-size: clamp(13px, 1.62dvh, 17px);
+  }
+  .specSheet {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1dvh var(--left) max(35px, env(safe-area-inset-bottom));
+  }
+  .specCopy {
+    display: contents;
+  }
+  .specCopy > * {
+    width: 100%;
+  }
+  .specCopy h2,
+  .galleryHead h2,
+  .cloudText h2 {
+    font-size: clamp(32px, 6.4vw, 54px);
+    margin-top: 0.34em;
+  }
+  .measurement {
+    order: 1;
+    height: max(235px, 34dvh);
+    margin: 1.5em 0 0;
+  }
+  .figure {
+    height: 100%;
+    width: auto;
+    margin: 0;
+  }
+  .scaleWidth {
+    width: 56%;
+    left: 22%;
+  }
+  .scaleHeight,
+  .scaleWidth {
+    font-size: 10px;
+  }
+  .tabs {
+    order: 2;
+    margin-top: 10px;
+  }
+  #specRows {
+    order: 3;
+  }
+  .note {
+    order: 4;
+  }
+  .galleryHead {
+    align-items: center;
+  }
+  .shot {
+    aspect-ratio: 0.92;
+    max-height: none;
+    border-radius: 8px;
+  }
+  .shot > span {
+    gap: 0.55em;
+    font-size: 13px;
+    padding: 0 0.8em 0.85em;
+  }
+  .shot svg {
+    width: 16px;
+    height: 16px;
+  }
+  .shot .number {
+    font-size: 11px;
+  }
+  #grid {
+    gap: 12px;
+  }
+  dialog {
+    --frame-y: 20px;
+  }
+  .frameName {
+    font-size: 20px;
+  }
+  .cloudText {
+    top: calc(var(--frame-y) + 86px + env(safe-area-inset-top));
+  }
+  .cloudText h2 {
+    margin-top: 10px;
+  }
+  .instruction {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .cloudStats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .cloudStats span + span {
+    border: none;
+    padding-left: 0;
+  }
+  #rescan {
+    padding: 0 1.2em;
+    font-size: 13px;
+    gap: 0.68em;
+  }
+  #subtitles {
+    bottom: 22%;
+  }
+  .transport {
+    gap: 9px;
+    font-size: 11px;
+    --frame-x: 3vw;
+  }
+  #caption {
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 730px) and (orientation: portrait) {
+  .opening h1 {
+    font-size: clamp(70px, 11.8dvh, 86px);
+  }
+  .actions,
+  .metrics {
+    margin-top: 16px;
+  }
+  .chinese {
+    font-size: 19px;
+  }
+  .feature h2 {
+    font-size: 32px;
+  }
+  .feature .summary {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-top: 10px;
+  }
+  .metrics dt {
+    font-size: 12px;
+  }
+  .metrics dd {
+    font-size: 26px;
+  }
+  .cloudText {
+    top: 90px;
+  }
+}
+@media (max-width: 365px) {
+  .primaryCta {
+    padding: 0 1.23em;
+    gap: 1.1em;
+    font-size: 14px;
+  }
+  .playCta {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .strip {
+    gap: 8px;
+  }
+  .carouselNav {
+    gap: 5px;
+  }
+  .carouselNav {
+    display: none;
+  }
+  .strip {
+    right: var(--left);
+    gap: 12px;
+  }
+  .strip button {
+    width: calc((100% - 36px) / 4);
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .metrics div:first-child {
+    padding-right: 1.35em;
+  }
+  .metrics div + div {
+    padding-left: 1.35em;
+  }
+  .feature .summary {
+    font-size: 13px;
+  }
+  .shot .number {
+    display: none;
+  }
+}
+@media (max-height: 590px) and (min-aspect-ratio: 1.22/1) {
+  :root {
+    --bar: 58px;
+    --left: 5vw;
+    --base: 13px;
+  }
+  #top {
+    height: 58px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .opening h1 {
+    font-size: min(14.8vw, 23dvh);
+    margin-top: 0.09em;
+  }
+  .chinese {
+    font-size: clamp(16px, 3.9dvh, 22px);
+  }
+  .actions {
+    margin-top: 3dvh;
+    gap: 14px;
+  }
+  .primaryCta,
+  .playCta {
+    font-size: 13px;
+    min-height: 44px;
+    height: 44px;
+    gap: 0.65em;
+  }
+  .primaryCta {
+    padding: 0 1.3em;
+  }
+  .playCta i {
+    height: 37px;
+  }
+  .pin {
+    width: 44px;
+  }
+  #deck {
+    bottom: max(3.5dvh, env(safe-area-inset-bottom));
+    gap: 20px;
+  }
+  .strip button {
+    width: clamp(45px, 7vw, 65px);
+    height: 42px;
+  }
+  .carouselNav {
+    display: none;
+  }
+  .glass {
+    font-size: 12px;
+    gap: 0.45em;
+    height: 44px;
+    padding: 0 1.05em;
+  }
+  .feature h2 {
+    font-size: 7.7dvh;
+  }
+  .feature .summary {
+    font-size: 13px;
+    margin-top: 0.7em;
+    line-height: 1.5;
+  }
+  .metrics {
+    margin-top: 3dvh;
+  }
+  .metrics dd {
+    font-size: clamp(20px, 5.5dvh, 29px);
+  }
+  .metrics dt {
+    font-size: 11px;
+    margin-top: 0.32em;
+  }
+  .feature {
+    max-width: 96%;
+  }
+  #copy {
+    top: 49%;
+    width: 44%;
+  }
+  .frameHeader {
+    top: 10px;
+  }
+  .frameFooter,
+  .transport {
+    bottom: 10px;
+  }
+  .frameName {
+    font-size: 16px;
+  }
+  .cloudText h2 {
+    font-size: 34px;
+  }
+  .cloudText {
+    top: 36%;
+  }
+  .cloudStats {
+    font-size: 10px;
+  }
+  .specCopy h2,
+  .galleryHead h2 {
+    font-size: 34px;
+  }
+  .figure {
+    width: 42vw;
+  }
+  .photo.primary {
+    width: max(74vw, 148dvh);
+    top: 0;
+  }
+}
+@media (max-width: 620px) and (orientation: landscape) {
+  .playCta {
+    font-size: 12px;
+  }
+  .primaryCta {
+    padding: 0 1em;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .playCta i {
+    height: 32px;
+  }
+  #copy {
+    width: 48%;
+  }
+  .metrics div:first-child {
+    padding-right: 12px;
+  }
+  .metrics div + div {
+    padding-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 420px) and (max-height: 665px) and (orientation: portrait) {
+  .glass {
+    font-size: 0;
+    width: 44px;
+    padding: 0;
+    gap: 0;
+    top: calc(var(--cut) - 54px);
+  }
+  .glass svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-width: 374px) and (orientation: portrait) {
+  .carouselNav {
+    display: none;
+  }
+  .strip {
+    right: var(--left);
+    gap: 12px;
+  }
+  .strip button {
+    width: calc((100% - 36px) / 4);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 674px) {
+  .cloudText {
+    top: 78px;
+  }
+  .cloudText h2 {
+    font-size: 25px;
+  }
+  .cloudText .eyebrow {
+    display: none;
+  }
+  .instruction {
+    margin-top: 6px;
+  }
+  .frameHeader .circle,
+  .frameFooter .circle {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-height: 495px) and (orientation: landscape) {
+  .glass {
+    height: 42px;
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+  .glass svg {
+    width: 21px;
+    height: 21px;
+  }
+  #subtitles {
+    bottom: 23%;
+    gap: 8px;
+  }
+  #subtitles.intro {
+    bottom: 20%;
+  }
+  #subtitles strong {
+    font-size: 6.5dvh;
+  }
+  .frameHeader .circle,
+  .frameFooter .circle,
+  #rescan {
+    height: 44px;
+  }
+  .cloudText .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 1.26/1) {
+  .feature {
+    max-width: 80%;
+  }
+  .photo.hand {
+    left: 80%;
+  }
+}
+@media (min-aspect-ratio: 2.45/1) {
+  .photo.primary {
+    width: 72vw;
+    top: calc(12dvh - 6.8vw);
+  }
+  .pin {
+    width: clamp(44px, 8dvh, 66px);
+  }
+  .photo.hand {
+    width: 61vw;
+    top: calc(9dvh - 8vw);
+  }
+}
+@media (min-aspect-ratio: 3/1) {
+  #deck {
+    bottom: 4dvh;
+  }
+  .pin.joint {
+    display: none;
+  }
+  .photo.primary {
+    width: 62vw;
+    left: 74%;
+    top: calc(12dvh - 5.8vw);
+  }
+  .primaryCta,
+  .playCta {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .photo.hand img {
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+}
